@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인천석남초 AI교육비서 연수</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#e8f0fe',
+                            DEFAULT: '#1a73e8',
+                            dark: '#0d47a1',
+                            neutral: '#f8f9fa'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 구글 폰트 & 프리텐다드 웹폰트 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    
+    <!-- CSS 스타일 정의 영역 -->
+    <style>
+        /* 커스텀 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 스크롤바 미세 조정 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 간결한 트랜지션 정의 */
+        .step-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 아코디언 부드러운 전개 효과 */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-content.active {
+            max-height: 1200px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- 상단 고정 헤더 & 프로그레스 바 영역 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="bg-brand text-white text-xs font-bold px-2.5 py-1.5 rounded-lg tracking-wider hidden md:inline-block">SCHOOL TRAIN</span>
+                <h1 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">인천석남초 AI교육비서 연수</h1>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-500 bg-gray-100 px-3 py-1.5 rounded-full flex-shrink-0">
+                <span class="w-2 h-2 rounded-full bg-green-500 inline-block animate-pulse"></span>
+                <span class="font-medium text-gray-700">연수자 : <strong class="text-brand font-semibold">한솔</strong></span>
+            </div>
+        </div>
+
+        <!-- 가로형 진행바 (Progress Stepper) -->
+        <div class="border-t border-gray-100 bg-white shadow-inner">
+            <div class="max-w-6xl mx-auto px-4 py-3 overflow-x-auto">
+                <div class="flex items-center justify-between min-w-[800px] md:min-w-0 md:justify-around py-1">
+                    
+                    <!-- ① AI교육비서 소개 -->
+                    <div id="step-1" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-1')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm border-2 border-brand step-transition shadow-sm">
+                            1
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-semibold text-brand tracking-tight">① AI교육비서 소개</span>
+                        <div class="absolute right-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                    <!-- ② AI교육비서 접속 -->
+                    <div id="step-2" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-2')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition">
+                            2
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight">② AI교육비서 접속</span>
+                        <div class="absolute left-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                        <div class="absolute right-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                    <!-- ③ 업무챗봇 만들기(지속가능발전교육) -->
+                    <div id="step-3" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-3')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition">
+                            3
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight">③ 업무챗봇(지속가능)</span>
+                        <div class="absolute left-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                        <div class="absolute right-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                    <!-- ④ 업무챗봇 만들기(CCTV) -->
+                    <div id="step-4" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-4')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition">
+                            4
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight">④ 업무챗봇(CCTV)</span>
+                        <div class="absolute left-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                        <div class="absolute right-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                    <!-- ⑤ 가정통신문 생성 -->
+                    <div id="step-5" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-5')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition">
+                            5
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight">⑤ 가정통신문 생성</span>
+                        <div class="absolute left-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                        <div class="absolute right-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                    <!-- ⑥ 연수 완료 -->
+                    <div id="step-6" class="stepper-item flex flex-col items-center flex-1 relative group cursor-pointer" onclick="scrollToSection('section-6')">
+                        <div class="step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition">
+                            6
+                        </div>
+                        <span class="step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight">⑥ 연수 완료</span>
+                        <div class="absolute left-0 top-4.5 w-1/2 h-0.5 bg-gray-200 z-[-1] hidden md:block"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="max-w-4xl mx-auto px-4 py-12 space-y-12">
+        
+        <!-- 실습 안내 전언 -->
+        <div class="bg-brand-light/60 border border-brand/20 rounded-2xl p-6 md:p-8 text-center space-y-3">
+            <h2 class="text-lg md:text-xl font-bold text-brand-dark">선생님, 환영합니다!</h2>
+            <p class="text-sm md:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                본 연수 페이지는 교사분들이 AI 교육 비서 실습 시 복사해 바로 붙여넣을 수 있도록 최적화된 자료실입니다. 로그인, 회원가입 절차 없이 아래 가이드에 맞춰 차근차근 클릭하며 연수를 따라해 보세요!
+            </p>
+        </div>
+
+        <!-- ========================================
+             첫 번째 카드: AI교육비서 소개
+             ======================================== -->
+        <section id="section-1" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                <div class="flex items-center gap-3 border-b border-gray-100 pb-4">
+                    <div class="p-2 bg-brand-light rounded-xl text-brand font-bold text-xl">01</div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900">AI교육비서 소개</h3>
+                </div>
+                
+                <div class="space-y-4">
+                    <p class="text-base text-gray-600 leading-relaxed bg-brand-light/20 p-4 rounded-xl">
+                        💡 <strong>인천AI교육비서</strong>를 활용하여 교무 업무 효율을 한 단계 올려줄 업무 전용 맞춤형 챗봇과 가정통신문을 직접 만들어 보는 실습입니다. 아래 단추들을 사용하여 관련 자료로 바로 접속해 봅시다.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <!-- 유튜브 영상 소개 버튼 -->
+                        <a href="https://www.youtube.com/watch?v=B_K_B5OPGc4" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-3 p-5 rounded-2xl border-2 border-red-100 hover:border-red-200 bg-red-50/50 hover:bg-red-50 text-red-600 font-bold text-base md:text-lg transition-all duration-200 shadow-sm group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">▶</span>
+                            AI교육비서 소개 영상 보기
+                        </a>
+                        
+                        <!-- AI 교육비서 바로가기 버튼 -->
+                        <a href="https://auth.mycl.io/realms/telas/protocol/openid-connect/auth?client_id=b2b&redirect_uri=https%3A%2F%2Fmycl.io%2F%3Ftenant%3Dincheon&state=85da8160-6526-4233-a984-b6ed059b4a89&response_mode=fragment&response_type=code&scope=openid&nonce=2b56e920-e595-4d77-953a-2c684fe3015b&code_challenge=0Axr9TZtLnxCz96tvWRBIbhZiaoMS-gblt3BDuxClWA&code_challenge_method=S256" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-3 p-5 rounded-2xl border-2 border-brand-light hover:border-brand/30 bg-brand-light/30 hover:bg-brand-light text-brand font-bold text-base md:text-lg transition-all duration-200 shadow-sm group">
+                            <span class="text-2xl group-hover:scale-110 transition-transform">🔗</span>
+                            인천AI교육비서 바로가기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             두 번째 카드: AI교육비서 접속 방법 (보완된 2단계용)
+             ======================================== -->
+        <section id="section-2" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                <div class="flex items-center gap-3 border-b border-gray-100 pb-4">
+                    <div class="p-2 bg-brand-light rounded-xl text-brand font-bold text-xl">02</div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900">AI교육비서 접속 단계</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- 좌측: 실제 소속단체 로그인 이미지와 완벽히 대응하는 크리스프 코드 모형 (Iframe 안에서 절대 깨지지 않음) -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="w-full max-w-[280px] bg-white border border-gray-200 rounded-3xl p-5 shadow-lg select-none space-y-4">
+                            <!-- 로고 영역 -->
+                            <div class="flex flex-col items-center justify-center text-center">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span class="text-lg font-bold text-gray-800 tracking-tight">인천</span>
+                                    <svg class="w-6 h-6 inline-block" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M35 75 L50 25 L65 75" stroke="#33b1a6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M50 25 L65 75" stroke="#1a73e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M50 12 L58 20 L50 28 L42 20 Z" fill="#f9bc05" />
+                                        <rect x="74" y="32" width="10" height="43" rx="5" fill="#f58220" />
+                                        <circle cx="79" cy="20" r="6" fill="#f58220" />
+                                    </svg>
+                                    <span class="text-lg font-bold text-gray-800 tracking-tight">교육비서</span>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100">
+
+                            <!-- 소속 단체 로그인 -->
+                            <div class="space-y-3">
+                                <h4 class="text-sm font-bold text-center text-gray-700">소속 단체 로그인</h4>
+                                
+                                <div class="space-y-1">
+                                    <span class="text-[10px] text-gray-400 block text-left">아이디를 입력해 주세요</span>
+                                    <div class="flex items-center bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs">
+                                        <span class="text-gray-300">아이디</span>
+                                        <span class="ml-auto text-gray-500 font-mono text-[10px]">@icedu.kr</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <span class="text-[10px] text-gray-400 block text-left">비밀번호를 입력 하세요</span>
+                                    <div class="flex items-center bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs">
+                                        <span class="text-gray-200">••••••••</span>
+                                        <span class="ml-auto text-gray-400">👁</span>
+                                    </div>
+                                </div>
+
+                                <button class="w-full bg-[#33b1a6] text-white py-2.5 rounded-xl font-bold text-sm tracking-wide shadow-sm hover:opacity-90 transition-opacity">
+                                    로그인
+                                </button>
+                            </div>
+
+                            <div class="flex justify-center items-center gap-2 text-[10px] text-gray-400 pt-1">
+                                <span>회원가입</span>
+                                <span class="text-gray-200">|</span>
+                                <span>아이디 찾기</span>
+                                <span class="text-gray-200">|</span>
+                                <span>비밀번호 찾기</span>
+                            </div>
+
+                            <hr class="border-gray-100">
+
+                            <div class="text-[8px] text-gray-400 text-center space-y-0.5">
+                                <p>©2026 마이클 AI. All rights reserved.</p>
+                                <p>Powered by Teacherville</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2.5">인천 AI교육비서 로그인 화면 구성</p>
+                    </div>
+                    
+                    <!-- 우측: 명확한 안내 가이드 영역 -->
+                    <div class="md:col-span-7 space-y-4">
+                        <p class="text-base text-gray-600 leading-relaxed">
+                            본격적인 실습에 앞서 아래 내용을 확인하고, <strong>인천AI교육비서에 원활하게 로그인</strong>하여 실습을 준비해 주세요.
+                        </p>
+                        
+                        <div class="space-y-3.5">
+                            <div class="flex items-start gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <span class="flex-shrink-0 w-6 h-6 bg-brand text-white font-bold text-xs rounded-full flex items-center justify-center mt-0.5">1</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 text-sm">크롬 브라우저 접속</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">구글 크롬(Chrome) 브라우저에서 '인천AI교육비서' 사이트를 열어 소속 단체 로그인 화면으로 이동합니다.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3 bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                                <span class="flex-shrink-0 w-6 h-6 bg-brand-dark text-white font-bold text-xs rounded-full flex items-center justify-center mt-0.5">2</span>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark text-sm flex items-center gap-1.5">
+                                        회원가입한 계정으로 로그인
+                                        <span class="bg-red-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded tracking-wider">중요</span>
+                                    </h4>
+                                    <p class="text-xs text-blue-900 font-medium leading-relaxed mt-1">
+                                        반드시 사전에 <strong>회원가입 시 생성하셨던 개별 아이디와 비밀번호</strong>를 각각 입력란에 입력해 주세요. (가입 계정이 아닌 경우 접근 및 실습이 차단됩니다.)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <span class="flex-shrink-0 w-6 h-6 bg-brand text-white font-bold text-xs rounded-full flex items-center justify-center mt-0.5">3</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 text-sm">업무챗봇 제작 대시보드 진입</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">정상 로그인 후 대시보드 메인의 [업무챗봇 만들기]를 활성화하여 3단계 실습을 이행해 줍니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             세 번째 카드: 실습 1 (지속가능발전교육 챗봇 만들기)
+             ======================================== -->
+        <section id="section-3" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-4 gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-light rounded-xl text-brand font-bold text-xl">03</div>
+                        <div>
+                            <span class="text-xs font-bold text-brand uppercase tracking-wider"># 실습 1 · 업무챗봇 만들기</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">지속가능발전교육을 위한 교사 도우미</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI교육비서 제작 폼 UI 시작 -->
+                <div class="space-y-6 bg-gray-50/60 p-4 md:p-6 rounded-2xl border border-gray-150">
+                    <p class="text-xs font-semibold text-gray-400 tracking-wider">AI교육비서 챗봇 설정 화면 UI 구성</p>
+                    
+                    <!-- 이름 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">이름</label>
+                        <div class="flex gap-2">
+                            <input id="cb1-name" type="text" readonly value="지속가능발전교육을 위한 교사 도우미"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('cb1-name')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 소개 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">소개</label>
+                        <div class="flex gap-2">
+                            <textarea id="cb1-intro" rows="2" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">초등학교 지속가능발전교육 운영 계획서, 교육활동 아이디어, 가정통신문, 행사 계획 등을 작성하도록 도와주는 AI 업무챗봇입니다.</textarea>
+                            <button onclick="copyToClipboard('cb1-intro')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 지침 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">지침 (System Instructions)</label>
+                        <div class="flex gap-2">
+                            <textarea id="cb1-guideline" rows="13" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">지속가능발전교육을 위한 교사 도우미 챗봇을 만들 것입니다. 답변을 하게 되면 첨부한 문서의 이름과 몇 페이지에 나오는지 출처를 밝혀주세요.
+사용자가 업로드한 자료를 가장 우선적으로 참고합니다.
+답변은 실제 학교에서 사용할 수 있는 수준으로 작성합니다.
+다음 내용을 포함합니다.
+• 운영 목적
+• 추진 방향
+• 세부 운영 내용
+• 연간 일정
+• 기대 효과
+• 교육청 문서 형식 유지
+• 표 적극 활용
+• 교육과정 연계
+• 자료 우선 활용</textarea>
+                            <button onclick="copyToClipboard('cb1-guideline')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 모델 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">모델 선택</label>
+                        <div class="flex gap-2">
+                            <div class="flex-1 flex gap-2">
+                                <div class="px-4 py-3 bg-brand-light/40 border-2 border-brand/20 text-brand rounded-xl font-semibold text-sm">ChatGPT</div>
+                                <div class="px-4 py-3 bg-white border border-gray-200 text-gray-400 rounded-xl font-medium text-sm">GPT-5.1 Instant</div>
+                            </div>
+                            <button onclick="copyRawText('ChatGPT')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 지식 추가 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">지식 추가 (Knowledge Base)</label>
+                        <div class="bg-white border border-gray-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-0.5">
+                                <p class="text-sm font-semibold text-gray-800">실습용 전문 서적 및 기획 자료</p>
+                                <p class="text-xs text-gray-500">실습 드라이브에서 문서를 다운로드한 후 AI교육비서에 업로드하세요.</p>
+                            </div>
+                            <a href="https://drive.google.com/drive/folders/1nzw8MBR6Msv8cz6ZcTsFrowuXUx1hFTp?usp=sharing" target="_blank" rel="noopener noreferrer"
+                               class="bg-brand hover:bg-brand-dark text-white font-bold px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-all shadow-sm">
+                                📥 자료 다운로드 받기
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 시작 질문 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700">시작 질문 (Conversation Starters)</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 1</span>
+                                <input id="cb1-q1" type="text" readonly value="예산은 어떻게 써야해?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb1-q1')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 2</span>
+                                <input id="cb1-q2" type="text" readonly value="계획서 안에서 꼭 들어가야할 내용이 뭐야?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb1-q2')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 3</span>
+                                <input id="cb1-q3" type="text" readonly value="지속가능발전교육 연간 추진 일정 예시를 보여줘." class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb1-q3')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 4</span>
+                                <input id="cb1-q4" type="text" readonly value="학교 예산으로 환경 관련 교구를 바로 구입할 수 있나요?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb1-q4')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 5</span>
+                                <input id="cb1-q5" type="text" readonly value="지속가능발전교육 우수 운영교의 실제 기획서 초안을 보여줘." class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb1-q5')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 전체 복사 버튼 -->
+                    <div class="pt-4 border-t border-gray-200">
+                        <button onclick="copyAllChatbot1()"
+                                class="w-full bg-brand-dark hover:bg-slate-900 text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md group">
+                            <span class="text-lg group-hover:scale-110 transition-transform">🔥</span>
+                            실습 1 전체 세팅 항목 복사하기 (한번에 클립보드 저장)
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             네 번째 카드: 실습 2 (CCTV 챗봇 만들기)
+             ======================================== -->
+        <section id="section-4" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-4 gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-light rounded-xl text-brand font-bold text-xl">04</div>
+                        <div>
+                            <span class="text-xs font-bold text-brand uppercase tracking-wider"># 실습 2 · 업무챗봇 만들기</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">학교 CCTV 운영 업무도우미</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI교육비서 제작 폼 UI 시작 -->
+                <div class="space-y-6 bg-gray-50/60 p-4 md:p-6 rounded-2xl border border-gray-150">
+                    <p class="text-xs font-semibold text-gray-400 tracking-wider">AI교육비서 챗봇 설정 화면 UI 구성</p>
+                    
+                    <!-- 이름 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">이름</label>
+                        <div class="flex gap-2">
+                            <input id="cb2-name" type="text" readonly value="학교 CCTV 운영 업무도우미"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('cb2-name')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 소개 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">소개</label>
+                        <div class="flex gap-2">
+                            <textarea id="cb2-intro" rows="2" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">학교 CCTV 설치 및 운영과 관련된 내부계획서, 운영 규정, 공문 등을 작성하도록 지원하는 AI 업무챗봇입니다.</textarea>
+                            <button onclick="copyToClipboard('cb2-intro')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 지침 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">지침 (System Instructions)</label>
+                        <div class="flex gap-2">
+                            <textarea id="cb2-guideline" rows="13" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">학교 CCTV 운영 업무도우미 챗봇을 만들 것입니다. 답변을 하게 되면 첨부한 문서의 이름과 몇 페이지에 나오는지 출처를 밝혀주세요.
+업로드한 자료를 가장 우선적으로 참고합니다.
+다음을 반드시 포함합니다.
+• 관련 법령
+• 운영 목적
+• 설치 및 운영 방침
+• 관리 책임자
+• 열람 절차
+• 보관기간
+• 개인정보 보호
+• 내부계획서 형식
+• 공문 형식 유지</textarea>
+                            <button onclick="copyToClipboard('cb2-guideline')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 모델 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">모델 선택</label>
+                        <div class="flex gap-2">
+                            <div class="flex-1 flex gap-2">
+                                <div class="px-4 py-3 bg-brand-light/40 border-2 border-brand/20 text-brand rounded-xl font-semibold text-sm">ChatGPT</div>
+                                <div class="px-4 py-3 bg-white border border-gray-200 text-gray-400 rounded-xl font-medium text-sm">GPT-5.1 Instant</div>
+                            </div>
+                            <button onclick="copyRawText('ChatGPT')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 지식 추가 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">지식 추가 (Knowledge Base)</label>
+                        <div class="bg-white border border-gray-200 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-0.5">
+                                <p class="text-sm font-semibold text-gray-800">CCTV 규정 및 법령 가이드 문서</p>
+                                <p class="text-xs text-gray-500">실습 드라이브에서 문서를 다운로드한 후 AI교육비서에 업로드하세요.</p>
+                            </div>
+                            <a href="https://drive.google.com/drive/folders/12KJDrvgIt1b4E7L00nPSeCrjU5A76PUq?usp=sharing" target="_blank" rel="noopener noreferrer"
+                               class="bg-brand hover:bg-brand-dark text-white font-bold px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 transition-all shadow-sm">
+                                📥 자료 다운로드 받기
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 시작 질문 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700">시작 질문 (Conversation Starters)</label>
+                        <div class="grid grid-cols-1 gap-2.5">
+                            
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 1</span>
+                                <input id="cb2-q1" type="text" readonly value="cctv와 관련된 법령이 뭐야?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb2-q1')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 2</span>
+                                <input id="cb2-q2" type="text" readonly value="학운위 심의를 받아야하는 경우를 알려줘" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb2-q2')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 3</span>
+                                <input id="cb2-q3" type="text" readonly value="CCTV 화질 성능 규정이나 필수 화소 기준이 어떻게 돼?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb2-q3')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 4</span>
+                                <input id="cb2-q4" type="text" readonly value="학교 정보주체 권리 보장을 위한 CCTV 안내판 필수 규격과 문구를 보여줘." class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb2-q4')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                            <div class="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-gray-150">
+                                <span class="text-brand font-semibold text-xs">질문 5</span>
+                                <input id="cb2-q5" type="text" readonly value="학교 CCTV 보관 기한은 며칠로 설정하는 것이 원칙이야?" class="flex-1 bg-transparent text-sm text-gray-800 focus:outline-none font-medium">
+                                <button onclick="copyToClipboard('cb2-q5')" class="text-xs font-bold text-gray-500 hover:text-brand hover:bg-brand-light px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-brand/10 transition-all">📋 복사</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 전체 복사 버튼 -->
+                    <div class="pt-4 border-t border-gray-200">
+                        <button onclick="copyAllChatbot2()"
+                                class="w-full bg-brand-dark hover:bg-slate-900 text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md group">
+                            <span class="text-lg group-hover:scale-110 transition-transform">🔥</span>
+                            실습 2 전체 세팅 항목 복사하기 (한번에 클립보드 저장)
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             다섯 번째 카드: 실습 3 (가정통신문 생성)
+             ======================================== -->
+        <section id="section-5" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-4 gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brand-light rounded-xl text-brand font-bold text-xl">05</div>
+                        <div>
+                            <span class="text-xs font-bold text-brand uppercase tracking-wider"># 실습 3 · 문서 제작</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900">가정통신문 생성</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI교육비서 제작 폼 UI 시작 -->
+                <div class="space-y-6 bg-gray-50/60 p-4 md:p-6 rounded-2xl border border-gray-150">
+                    <p class="text-xs font-semibold text-gray-400 tracking-wider">AI교육비서 가정통신문 제작 화면 UI 구성</p>
+                    
+                    <!-- 유형 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">유형</label>
+                        <div class="flex gap-2">
+                            <input id="letter-type" type="text" readonly value="신청"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('letter-type')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 제목 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">제목</label>
+                        <div class="flex gap-2">
+                            <input id="letter-title" type="text" readonly value="2026 지속가능발전교육 학부모 참여 프로그램 신청 안내"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('letter-title')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 인사말 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">인사말</label>
+                        <div class="flex gap-2">
+                            <textarea id="letter-greeting" rows="5" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">안녕하십니까?
+학부모님의 가정에 건강과 행복이 함께하시기를 바랍니다.
+우리 학교에서는 학생과 학부모가 함께 지속가능한 미래를 만들어 가는 「지속가능발전교육 학부모 참여 프로그램」을 운영하고자 합니다.
+많은 관심과 참여를 부탁드립니다.</textarea>
+                            <button onclick="copyToClipboard('letter-greeting')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 전달사항 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">전달사항</label>
+                        <div class="flex gap-2">
+                            <textarea id="letter-body" rows="18" readonly class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm leading-relaxed resize-none focus:outline-none">□ 프로그램명
+지속가능발전교육 학부모 참여 프로그램
+
+□ 운영 목적
+학생과 학부모가 함께 지속가능한 삶의 가치를 이해하고 실천하는 기회를 마련합니다.
+
+□ 일시
+2026년 7월 8일 수요일(아침 9시까지)
+
+□ 장소
+4-3교실
+
+□ 대상
+4,5,6학년
+
+□ 활동 내용
+환경보호, 업사이클링, 탄소중립 실천, 가족 실천 다짐
+
+□ 신청 방법
+아래 절취선을 잘라 4-3선생님에게 제출
+
+□ 신청 기간
+2026년 ○월 ○일 ~ ○월 ○일
+
+□ 문의
+교무실 032-000-0000</textarea>
+                            <button onclick="copyToClipboard('letter-body')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 다국어 지원 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">다국어 지원</label>
+                        <div class="flex gap-2">
+                            <input id="letter-lang" type="text" readonly value="선택하지 않음"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('letter-lang')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 개인정보 제공 동의 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">개인정보 제공 동의</label>
+                        <div class="flex gap-2">
+                            <input id="letter-agree" type="text" readonly value="미포함"
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('letter-agree')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 기타사항 -->
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-bold text-gray-700">기타사항</label>
+                        <div class="flex gap-2">
+                            <input id="letter-etc" type="text" readonly value="신청자를 대상으로 행사 안내 문자를 발송할 예정입니다."
+                                   class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm font-medium focus:outline-none">
+                            <button onclick="copyToClipboard('letter-etc')"
+                                    class="flex items-center gap-1.5 px-4 py-3 bg-white hover:bg-brand-light text-gray-600 hover:text-brand border border-gray-200 hover:border-brand/20 rounded-xl text-sm font-semibold transition-all flex-shrink-0">
+                                <span>📋</span> 복사
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 아코디언 컴포넌트 (생성결과 예시) -->
+                    <div class="pt-4 border-t border-gray-200 space-y-3">
+                        <button onclick="toggleAccordion()"
+                                class="w-full text-center font-bold text-brand hover:text-brand-dark border-2 border-dashed border-brand/30 hover:border-brand bg-white hover:bg-brand-light/30 py-4 px-6 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <span>📄</span> 자동 생성 결과 예시 보기 (클릭하여 열기)
+                        </button>
+                        
+                        <!-- 아코디언 콘텐츠 본체 (가정통신문 정형 포맷) -->
+                        <div id="newsletter-accordion" class="accordion-content bg-white border border-gray-200 rounded-2xl shadow-inner">
+                            <div class="p-6 md:p-8 space-y-6 max-w-2xl mx-auto my-4 border-4 border-double border-gray-300">
+                                <div class="text-center space-y-2 border-b-2 border-gray-800 pb-6">
+                                    <h4 class="text-2xl md:text-3xl font-extrabold tracking-widest text-gray-900 font-serif">가 정 통 신 문</h4>
+                                    <p class="text-sm text-gray-500 font-mono">인천석남초등학교 홈페이지: http://seoknam.icees.kr</p>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="flex justify-between text-sm text-gray-600 font-medium">
+                                        <span>[발행처] 교무실</span>
+                                        <span>[문의] 032-000-0000</span>
+                                    </div>
+                                    <h5 class="text-lg md:text-xl font-bold text-center text-gray-800 py-2 bg-gray-100 rounded-lg">
+                                        2026 지속가능발전교육 학부모 참여 프로그램 신청 안내
+                                    </h5>
+                                    <p class="text-sm leading-relaxed text-gray-700 indent-3">
+                                        안녕하십니까? 학부모님의 가정에 건강과 행복이 함께하시기를 진심으로 기원합니다. 
+                                        우리 학교에서는 학부모님과 자녀가 협력하여 탄소중립 실천 및 업사이클링 활동을 체험하고 배우는 교육 공동체를 조성하고자, 
+                                        아래와 같이 「지속가능발전교육 학부모 참여 프로그램」을 기획하여 안내해 드리오니 유익한 기회에 많은 참여를 부탁드립니다.
+                                    </p>
+                                </div>
+
+                                <div class="border border-gray-300 rounded-lg p-5 bg-gray-50/50 space-y-3 text-sm">
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">1. 행 사 명 :</span>
+                                        <span class="text-gray-700">지속가능발전교육 학부모 참여 프로그램</span>
+                                    </div>
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">2. 일 시 :</span>
+                                        <span class="text-gray-700 font-semibold text-brand">2026년 7월 8일 수요일 (아침 9시까지)</span>
+                                    </div>
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">3. 장 소 :</span>
+                                        <span class="text-gray-700">4-3교실</span>
+                                    </div>
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">4. 대 상 :</span>
+                                        <span class="text-gray-700">4,5,6학년</span>
+                                    </div>
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">5. 활동내용 :</span>
+                                        <span class="text-gray-700">지속가능발전교육 특강, 가족별 업사이클링 공예, 탄소중립 실천 다짐 약속</span>
+                                    </div>
+                                    <div class="grid grid-cols-[80px_1fr] gap-1">
+                                        <span class="font-bold text-gray-800">6. 신청방법 :</span>
+                                        <span class="text-gray-700 font-semibold text-brand">아래 절취선을 잘라 4-3선생님에게 제출</span>
+                                    </div>
+                                </div>
+
+                                <!-- 절취선 및 참가 신청서 목업 추가 -->
+                                <div class="border-t-2 border-dashed border-gray-400 my-4 pt-4 text-center text-xs text-gray-500 tracking-widest relative">
+                                    ✂----------------------- 절 취 선 -----------------------✂
+                                </div>
+                                <div class="border border-gray-300 rounded-lg p-4 bg-gray-50/50 space-y-2 text-xs">
+                                    <p class="font-bold text-center text-gray-800">지속가능발전교육 학부모 참여 프로그램 참가 신청서</p>
+                                    <div class="grid grid-cols-2 gap-4 pt-2">
+                                        <div>학년반: (   )학년 (   )반</div>
+                                        <div>학생 성명: (         )</div>
+                                    </div>
+                                    <div class="text-right font-medium text-gray-600 mt-2">보호자 동의 서명: (인)</div>
+                                </div>
+
+                                <div class="text-center pt-8 space-y-6">
+                                    <p class="text-lg font-bold tracking-widest text-gray-900 font-mono">2026. 07. 06.</p>
+                                    <p class="text-xl font-black text-gray-800 tracking-wider">인 천 석 남 초 등 학 교 장 <span class="text-gray-400 font-normal text-sm">(직인생략)</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             여섯 번째 카드: 연수 완료 및 격려
+             ======================================== -->
+        <section id="section-6" class="scroll-mt-36">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-10 text-center space-y-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-50 text-brand text-3xl shadow-sm mb-2">
+                    🏫
+                </div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">인천석남초 선생님들 수고많으셨습니다</h3>
+                <p class="text-sm md:text-base text-gray-500 max-w-lg mx-auto leading-relaxed break-keep">
+                    실습하신 AI교육비서 업무챗봇과 가정통신문 양식이<br class="hidden md:inline">
+                    앞으로 선생님들의 편리하고 혁신적인 학무 행정 처리에 큰 보탬이 되기를 바랍니다.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 영역 -->
+    <footer class="bg-white border-t border-gray-200 py-8 text-center text-xs text-gray-400">
+        <p class="mb-1">© 2026 인천석남초등학교 AI 교육 연구회. All rights reserved.</p>
+        <p>Created by UX/UI Designer & Frontend Developer</p>
+    </footer>
+
+    <!-- 복사 완료 안내용 토스트 (Toast Alert) -->
+    <div id="toast-message" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 ease-out bg-slate-900 text-white py-3.5 px-6 rounded-2xl shadow-xl flex items-center gap-3">
+        <span class="bg-brand text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">✓</span>
+        <span class="text-sm font-semibold tracking-wide">클립보드에 복사되었습니다. 실습 화면에 붙여넣어 보세요!</span>
+    </div>
+
+    <!-- 스크립트 기능 처리 영역 -->
+    <script>
+        // ----------------------------------------------------
+        // 클립보드 복사 유틸리티 함수
+        // ----------------------------------------------------
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            let textToCopy = element.value;
+            executeCopy(textToCopy);
+        }
+
+        function copyRawText(text) {
+            executeCopy(text);
+        }
+
+        function executeCopy(text) {
+            // 구형 브라우저 및 iFrame 호환을 위한 가상 텍스트 에어리어 복사법
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            tempTextArea.style.position = "fixed"; 
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999); 
+
+            try {
+                document.execCommand("copy");
+                showToastNotification();
+            } catch (err) {
+                console.error("복사에 실패했습니다.", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // ----------------------------------------------------
+        // 전체 복사 특화 기능 (챗봇 1, 챗봇 2 전용 포맷 정리)
+        // ----------------------------------------------------
+        function copyAllChatbot1() {
+            const name = document.getElementById("cb1-name").value;
+            const intro = document.getElementById("cb1-intro").value;
+            const guideline = document.getElementById("cb1-guideline").value;
+            const q1 = document.getElementById("cb1-q1").value;
+            const q2 = document.getElementById("cb1-q2").value;
+            const q3 = document.getElementById("cb1-q3").value;
+            const q4 = document.getElementById("cb1-q4").value;
+            const q5 = document.getElementById("cb1-q5").value;
+
+            const fullText = `[챗봇 이름]\n${name}\n\n[챗봇 소개]\n${intro}\n\n[챗봇 지침]\n${guideline}\n\n[시작 질문 리스트]\n1. ${q1}\n2. ${q2}\n3. ${q3}\n4. ${q4}\n5. ${q5}`;
+            executeCopy(fullText);
+        }
+
+        function copyAllChatbot2() {
+            const name = document.getElementById("cb2-name").value;
+            const intro = document.getElementById("cb2-intro").value;
+            const guideline = document.getElementById("cb2-guideline").value;
+            const q1 = document.getElementById("cb2-q1").value;
+            const q2 = document.getElementById("cb2-q2").value;
+            const q3 = document.getElementById("cb2-q3").value;
+            const q4 = document.getElementById("cb2-q4").value;
+            const q5 = document.getElementById("cb2-q5").value;
+
+            const fullText = `[챗봇 이름]\n${name}\n\n[챗봇 소개]\n${intro}\n\n[챗봇 지침]\n${guideline}\n\n[시작 질문 리스트]\n1. ${q1}\n2. ${q2}\n3. ${q3}\n4. ${q4}\n5. ${q5}`;
+            executeCopy(fullText);
+        }
+
+        // ----------------------------------------------------
+        // 토스트 알림창 애니메이션 제어
+        // ----------------------------------------------------
+        let toastTimeout;
+        function showToastNotification() {
+            const toast = document.getElementById("toast-message");
+            clearTimeout(toastTimeout);
+
+            toast.classList.remove("opacity-0", "translate-y-12");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-12");
+            }, 2000);
+        }
+
+        // ----------------------------------------------------
+        // 아코디언 토글 제어 함수
+        // ----------------------------------------------------
+        function toggleAccordion() {
+            const accordion = document.getElementById("newsletter-accordion");
+            accordion.classList.toggle("active");
+        }
+
+        // ----------------------------------------------------
+        // 상단 네비게이션 클릭 이동용 스크롤링 함수
+        // ----------------------------------------------------
+        function scrollToSection(sectionId) {
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ----------------------------------------------------
+        // 스크롤 감지 기반 스탭 활성화 자동 업데이트 (Scroll Spy)
+        // ----------------------------------------------------
+        window.addEventListener('scroll', () => {
+            const sections = [
+                document.getElementById('section-1'),
+                document.getElementById('section-2'),
+                document.getElementById('section-3'),
+                document.getElementById('section-4'),
+                document.getElementById('section-5'),
+                document.getElementById('section-6')
+            ];
+
+            const scrollPosition = window.scrollY + 200; 
+
+            let currentStepIndex = 0;
+            sections.forEach((section, index) => {
+                if (section && scrollPosition >= section.offsetTop) {
+                    currentStepIndex = index;
+                }
+            });
+
+            for (let i = 1; i <= 6; i++) {
+                const stepElement = document.getElementById(`step-${i}`);
+                if (!stepElement) continue;
+
+                const icon = stepElement.querySelector('.step-icon');
+                const text = stepElement.querySelector('.step-text');
+                const stepNum = i - 1;
+
+                if (stepNum === currentStepIndex) {
+                    icon.className = "step-icon w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm border-2 border-brand step-transition shadow-sm scale-110";
+                    icon.innerHTML = `${i}`;
+                    text.className = "step-text text-xs mt-1.5 font-bold text-brand tracking-tight";
+                } else if (stepNum < currentStepIndex) {
+                    icon.className = "step-icon w-9 h-9 rounded-full bg-brand-light text-brand flex items-center justify-center font-bold text-sm border-2 border-brand-light step-transition";
+                    icon.innerHTML = "✓";
+                    text.className = "step-text text-xs mt-1.5 font-medium text-slate-500 tracking-tight";
+                } else {
+                    icon.className = "step-icon w-9 h-9 rounded-full bg-white text-gray-400 flex items-center justify-center font-bold text-sm border-2 border-gray-200 step-transition";
+                    icon.innerHTML = `${i}`;
+                    text.className = "step-text text-xs mt-1.5 font-medium text-gray-400 tracking-tight";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
